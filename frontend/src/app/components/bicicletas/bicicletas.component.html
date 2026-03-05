@@ -1,0 +1,204 @@
+<!-- VeloX Store — Dark Racing Theme -->
+<div class="velox-app">
+
+  <!-- ═══════════════ NAVBAR ═══════════════ -->
+  <nav class="velox-nav">
+    <div class="nav-brand">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-name">VeloX<span class="brand-accent">Store</span></span>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link active">Catálogo</a>
+      <a class="nav-link">Clientes</a>
+      <a class="nav-link">Ventas</a>
+      <a class="nav-link">Inventario</a>
+    </div>
+    <div class="nav-badge">SENA 2026</div>
+  </nav>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="velox-hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <p class="hero-tag">🏆 Sistema de Gestión</p>
+      <h1 class="hero-title">Ride Fast.<br><span class="hero-accent">Sell Faster.</span></h1>
+      <p class="hero-sub">Catálogo premium de bicicletas de alto rendimiento</p>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <span class="stat-num">{{ bicicletas.length }}</span>
+          <span class="stat-label">En catálogo</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">Velocidad</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Calidad</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-bike-img">
+      <img src="https://cdn-icons-png.flaticon.com/512/2972/2972185.png" alt="bike" class="hero-bike-icon"/>
+      <div class="hero-ring ring1"></div>
+      <div class="hero-ring ring2"></div>
+      <div class="hero-ring ring3"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ ALERTAS ═══════════════ -->
+  <div class="velox-alerts" *ngIf="mensajeExito || mensajeError">
+    <div class="alert-success" *ngIf="mensajeExito">
+      <span>{{ mensajeExito }}</span>
+      <button (click)="mensajeExito = ''">✕</button>
+    </div>
+    <div class="alert-error" *ngIf="mensajeError">
+      <span>{{ mensajeError }}</span>
+      <button (click)="mensajeError = ''">✕</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+  <div class="velox-main">
+
+    <!-- ── PANEL IZQUIERDO ── -->
+    <aside class="velox-sidebar">
+
+      <!-- FORMULARIO REGISTRO -->
+      <div class="velox-card">
+        <div class="card-header-neon">
+          <span class="card-header-icon">＋</span>
+          <span>Registrar Bicicleta</span>
+        </div>
+        <div class="card-body">
+          <div class="field-group">
+            <label class="field-label">Código único</label>
+            <input class="velox-input" type="text" [(ngModel)]="nuevaBicicleta.codigo" placeholder="Ej: BIC-001"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Marca</label>
+            <input class="velox-input" type="text" [(ngModel)]="nuevaBicicleta.marca" placeholder="Ej: Trek"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Modelo</label>
+            <input class="velox-input" type="text" [(ngModel)]="nuevaBicicleta.modelo" placeholder="Ej: Marlin 5"/>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Tipo</label>
+            <select class="velox-input velox-select" [(ngModel)]="nuevaBicicleta.tipo">
+              <option value="">Seleccione...</option>
+              <option value="MTB">🏔️ MTB</option>
+              <option value="Ruta">🛣️ Ruta</option>
+              <option value="Urbana">🏙️ Urbana</option>
+              <option value="BMX">🎯 BMX</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">Precio ($)</label>
+              <input class="velox-input" type="number" [(ngModel)]="nuevaBicicleta.precio"/>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Stock inicial</label>
+              <input class="velox-input" type="number" [(ngModel)]="stockInicial" min="0"/>
+            </div>
+          </div>
+          <button class="velox-btn-primary" (click)="registrarBicicleta()">
+            <span>⚡ GUARDAR BICICLETA</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- BUSCADOR -->
+      <div class="velox-card mt-card">
+        <div class="card-header-neon secondary">
+          <span class="card-header-icon">🔍</span>
+          <span>Buscar por Código</span>
+        </div>
+        <div class="card-body">
+          <div class="search-row">
+            <input class="velox-input" type="text" [(ngModel)]="codigoBusqueda" placeholder="BIC-001"/>
+            <button class="velox-btn-search" (click)="buscarBicicleta()">→</button>
+          </div>
+          <div class="search-result" *ngIf="bicicletaBuscada">
+            <div class="result-header">
+              <span class="result-badge">{{ bicicletaBuscada.tipo }}</span>
+              <span class="result-id">#{{ bicicletaBuscada.idBicicleta }}</span>
+            </div>
+            <p class="result-name">{{ bicicletaBuscada.marca }} {{ bicicletaBuscada.modelo }}</p>
+            <p class="result-code">{{ bicicletaBuscada.codigo }}</p>
+            <p class="result-price">{{ bicicletaBuscada.precio | currency:'COP':'symbol':'1.0-0' }}</p>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ── PANEL DERECHO: CATÁLOGO ── -->
+    <main class="velox-catalog">
+
+      <div class="catalog-header">
+        <div>
+          <h2 class="catalog-title">Catálogo</h2>
+          <p class="catalog-sub">{{ bicicletas.length }} bicicletas registradas</p>
+        </div>
+        <button class="velox-btn-refresh" (click)="cargarBicicletas()">
+          🔄 Actualizar
+        </button>
+      </div>
+
+      <!-- SPINNER -->
+      <div class="velox-loading" *ngIf="cargando">
+        <div class="spinner"></div>
+        <p>Cargando catálogo...</p>
+      </div>
+
+      <!-- GRID DE TARJETAS -->
+      <div class="bikes-grid" *ngIf="!cargando">
+
+        <div class="bike-card" *ngFor="let b of bicicletas">
+          <div class="bike-card-glow"></div>
+          <div class="bike-card-top">
+            <span class="bike-type-badge" [ngClass]="{
+              'badge-mtb':    b.tipo === 'MTB',
+              'badge-ruta':   b.tipo === 'Ruta',
+              'badge-urbana': b.tipo === 'Urbana',
+              'badge-bmx':    b.tipo === 'BMX'
+            }">{{ b.tipo }}</span>
+            <span class="bike-id">#{{ b.idBicicleta }}</span>
+          </div>
+          <div class="bike-img-wrap">
+            <img *ngIf="b.tipo === 'MTB'"    src="https://cdn-icons-png.flaticon.com/512/2972/2972185.png" class="bike-img" alt="MTB"/>
+            <img *ngIf="b.tipo === 'Ruta'"   src="https://cdn-icons-png.flaticon.com/512/3163/3163078.png" class="bike-img" alt="Ruta"/>
+            <img *ngIf="b.tipo === 'Urbana'" src="https://cdn-icons-png.flaticon.com/512/3163/3163065.png" class="bike-img" alt="Urbana"/>
+            <img *ngIf="b.tipo === 'BMX'"    src="https://cdn-icons-png.flaticon.com/512/2972/2972185.png" class="bike-img" alt="BMX"/>
+            <img *ngIf="!b.tipo"             src="https://cdn-icons-png.flaticon.com/512/2972/2972185.png" class="bike-img" alt="bike"/>
+          </div>
+          <div class="bike-info">
+            <h3 class="bike-name">{{ b.marca }}</h3>
+            <p class="bike-model">{{ b.modelo }}</p>
+            <p class="bike-code">{{ b.codigo }}</p>
+            <p class="bike-price">{{ b.precio | currency:'COP':'symbol':'1.0-0' }}</p>
+          </div>
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div class="empty-state" *ngIf="bicicletas.length === 0">
+          <div class="empty-icon">🚲</div>
+          <p class="empty-title">Sin bicicletas aún</p>
+          <p class="empty-sub">Registra la primera usando el formulario</p>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="velox-footer">
+    <span>⚡ VeloX Store</span>
+    <span>Sistema de Gestión — SENA 2026</span>
+    <span>Spring Boot + Angular</span>
+  </footer>
+
+</div>

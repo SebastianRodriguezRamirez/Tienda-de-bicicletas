@@ -1,0 +1,36 @@
+# ══════════════════════════════
+# Node / Angular
+# ══════════════════════════════
+frontend/node_modules/
+frontend/.angular/
+frontend/dist/
+frontend/.vscode/
+
+# ══════════════════════════════
+# Java / Maven / Spring Boot
+# ══════════════════════════════
+backend/target/
+*.class
+*.jar
+*.war
+
+# ══════════════════════════════
+# IntelliJ IDEA
+# ══════════════════════════════
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# ══════════════════════════════
+# Sistema Operativo
+# ══════════════════════════════
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ══════════════════════════════
+# Logs
+# ══════════════════════════════
+*.log
+logs/
